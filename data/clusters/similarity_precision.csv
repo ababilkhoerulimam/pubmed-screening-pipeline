@@ -1,0 +1,5 @@
+query,GloVe,Word2Vec
+atherosclerosis cholesterol mortality,1.0,1.0
+heart failure risk factor prevention,1.0,1.0
+immune checkpoint inhibitor lung cancer,0.3,1.0
+tumor microenvironment immune response,0.9,1.0

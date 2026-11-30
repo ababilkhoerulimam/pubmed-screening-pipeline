@@ -1,0 +1,10 @@
+representation,k,cluster,size,top_words
+TF-IDF + SVD,2,0,250,"cancer, immunotherapy, immune, tumor, treatment, therapy, cell, response, clinical, efficacy"
+TF-IDF + SVD,2,1,250,"disease, cardiovascular, cvd, risk, factor, role, prevention, mortality, heart, health"
+Word2Vec,2,0,257,"cancer, immunotherapy, immune, tumor, treatment, therapy, cell, response, clinical, target"
+Word2Vec,2,1,243,"disease, cardiovascular, cvd, risk, factor, role, prevention, mortality, heart, health"
+GloVe,2,0,203,"cancer, immunotherapy, disease, cardiovascular, cell, tumor, immune, role, treatment, cvd"
+GloVe,2,1,297,"cancer, immunotherapy, cardiovascular, disease, treatment, immune, cvd, therapy, risk, clinical"
+TF-IDF + SVD,3,0,250,"cancer, immunotherapy, immune, tumor, treatment, therapy, cell, response, clinical, efficacy"
+TF-IDF + SVD,3,1,125,"disease, cardiovascular, role, cvd, heart, cell, function, mitochondrial, potential, mechanism"
+TF-IDF + SVD,3,2,125,"risk, cardiovascular, cvd, disease, factor, prevention, woman, mortality, increase, health"
