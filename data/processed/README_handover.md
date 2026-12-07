@@ -96,7 +96,7 @@ Istilah klinis berhubung tetap utuh: `anti-pd-1`, `non-small`, `meta-analysis`.
 - **Filter kata kunci** bekerja pada Title/Abstract, bukan MeSH, sehingga recall bergantung pada pilihan kata penulis.
 - **`journal article`** di PubMed juga mencakup review dan meta-analisis, jadi tipe ini tidak homogen.
 - **Lemmatisasi** memakai model yang dilatih dengan spaCy 3.7.4 dan dimuat di spaCy 3.8.18. Model memberi peringatan kompatibilitas; hasil uji pada 500 record konsisten, tetapi ini bukan konfigurasi resmi yang diuji vendor.
-- **Instalasi tidak standar**: paket `scispacy` gagal dipasang di Python 3.14, sehingga model dipasang dengan `--no-deps` dan `config.cfg`-nya diperbaiki. Kalau lingkungan dibangun ulang, langkah ini harus diulang.
+- **Environment waktu korpus dibuat** memakai Python 3.14. Model dipasang dengan `--no-deps` dan `config.cfg`-nya diperbaiki. Untuk setup baru, ikuti [README utama](../../README.md#cara-jalanin) yang memakai Python 3.12.
 - **Stopword domain dikurasi manual**, bukan daftar baku. Daftarnya ada di atas dan di Cell 6, sehingga bisa diubah dan dijalankan ulang.
 - **Tidak ada label relevansi manusia**, jadi korpus ini tidak bisa dipakai mengukur akurasi pencarian tanpa anotasi tambahan.
 
