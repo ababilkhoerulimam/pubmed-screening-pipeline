@@ -1,22 +1,28 @@
 <div align="center">
   <h1>PubMed Screening Assistant</h1>
-  <p><strong>Proyek kuliah buat bantu nyaring abstrak PubMed</strong></p>
+  <p><strong>A student project for screening PubMed abstracts</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/Bahasa-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-    <img src="https://img.shields.io/badge/Sumber-PubMed-blue?style=flat-square" alt="PubMed">
+    <img src="https://img.shields.io/badge/Language-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+    <img src="https://img.shields.io/badge/Source-PubMed-blue?style=flat-square" alt="PubMed">
   </p>
-  <p>Notebook ini ngolah 500 abstrak tentang imunoterapi kanker dan penyakit kardiovaskular. Kita bisa cari abstrak yang mirip dengan kata kunci, lihat topiknya, dan baca ringkasan singkatnya.</p>
+  <p>We used 500 abstracts about cancer immunotherapy and cardiovascular disease. You can search for abstracts with a few keywords, see their topics, and read short summaries.</p>
 </div>
 
-## Lihat hasilnya
+## Tech Stack
 
-- [Hasil screening](data/outputs/screen_results.csv) berisi 50 abstrak dari contoh pencarian, lengkap dengan skor kemiripan, topik, dan ringkasan.
-- [Hasil analisis](data/outputs/research_outputs.csv) berisi hasil pengelompokan dan ringkasan untuk 500 abstrak.
-- [Ringkasan TextRank dan LSA](data/clusters/summaries.csv) bisa dipakai buat membandingkan dua cara meringkas abstrak.
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
 
-## Cara jalanin
+## Results
 
-Pakai Python 3.12 di environment baru. Dari folder repo, jalankan perintah ini di PowerShell.
+- The [screening results](data/outputs/screen_results.csv) show 50 abstracts from an example search, with similarity scores, topics, and summaries.
+- The [analysis results](data/outputs/research_outputs.csv) show the clusters and summaries for all 500 abstracts.
+- The [TextRank and LSA summaries](data/clusters/summaries.csv) let you compare the two methods side by side.
+
+## How to Run
+
+Use Python 3.12. Open PowerShell in the repo folder and run these commands to set up a virtual environment and open Jupyter.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -24,25 +30,19 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\jupyter-notebook.exe
 ```
 
-1. Jalankan [notebook pengambilan data](notebooks/pubmed_screening_assistant.ipynb) dari atas kalau mau ambil ulang data PubMed. Notebook ini mengambil, menyaring, dan membersihkan abstrak, lalu menyimpan korpus di [corpus_handover.csv](data/processed/corpus_handover.csv).
-2. Kalau mau langsung pakai korpus yang ada, mulai dari [notebook analisis](notebooks/main.ipynb). Jalankan dari atas untuk membuat fitur teks, mengelompokkan abstrak, mencoba pencarian, dan membuat ringkasan. Saat pertama kali jalan, Gensim perlu mengunduh model GloVe.
+1. To fetch the data again, run the [data collection notebook](notebooks/pubmed_screening_assistant.ipynb) from top to bottom. It downloads, filters, and cleans the abstracts, then saves them to [corpus_handover.csv](data/processed/corpus_handover.csv).
+2. To use the data already in the repo, start with the [analysis notebook](notebooks/main.ipynb). Run it from top to bottom to build text features, group abstracts, try a search, and generate summaries. Gensim downloads the GloVe model on the first run.
 
-Kedua notebook membaca dan menyimpan data di folder `data/`, baik dari root repo maupun dari `notebooks/`.
+Both notebooks use the same `data/` folder whether you run them from the repo root or from `notebooks/`.
 
-## Isi folder data
+## Data Folders
 
-| Folder | Isinya |
+| Folder | What's inside |
 | --- | --- |
-| [data/raw](data/raw) | Hasil pencarian, daftar PMID, dan respons XML dari PubMed. |
-| [data/processed](data/processed) | Korpus setelah disaring, dibersihkan, dan disiapkan buat notebook analisis. Lihat [kamus data](data/processed/README_handover.md) untuk detail kolomnya. |
-| [data/features](data/features) | Matriks fitur teks, embedding, dan model yang dipakai buat bikin fitur. |
-| [data/clusters](data/clusters) | Hasil clustering, topik LDA, grafik, dan ringkasan abstrak. |
-| [data/outputs](data/outputs) | Tabel hasil analisis dan contoh screening. |
+| [data/raw](data/raw) | Search results, PMID lists, and XML responses from PubMed. |
+| [data/processed](data/processed) | Filtered and cleaned abstracts. See the [data dictionary](data/processed/README_handover.md) for column details. |
+| [data/features](data/features) | Text feature matrices, embeddings, and the models used to build them. |
+| [data/clusters](data/clusters) | Clustering results, LDA topics, plots, and abstract summaries. |
+| [data/outputs](data/outputs) | Analysis tables and an example screening result. |
 
-File `corpus_clean.csv` dipakai saat preprocessing. `corpus_handover.csv` adalah ekspor yang dibaca notebook analisis. Keduanya sama isinya di snapshot ini.
-
-## Tech Stack
-
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
+The data collection notebook builds `corpus_clean.csv` during preprocessing and exports `corpus_handover.csv` for the analysis notebook. The saved copies have the same contents.
