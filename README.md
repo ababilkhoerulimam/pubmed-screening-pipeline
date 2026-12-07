@@ -30,8 +30,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\jupyter-notebook.exe
 ```
 
-1. To fetch the data again, run the [data collection notebook](notebooks/pubmed_screening_assistant.ipynb) from top to bottom. It downloads, filters, and cleans the abstracts, then saves them to [corpus_handover.csv](data/processed/corpus_handover.csv).
-2. To use the data already in the repo, start with the [analysis notebook](notebooks/main.ipynb). Run it from top to bottom to build text features, group abstracts, try a search, and generate summaries. Gensim downloads the GloVe model on the first run.
+1. To fetch the data again, run the [data collection notebook](notebooks/data_raw.ipynb) from top to bottom. It downloads, filters, and cleans the abstracts, then saves them to [corpus_handover.csv](data/processed/corpus_handover.csv).
+2. To use the data already in the repo, start with the [analysis notebook](notebooks/analisis.ipynb). Run it from top to bottom to build text features, group abstracts, try a search, and generate summaries. Gensim downloads the GloVe model on the first run.
 
 Both notebooks use the same `data/` folder whether you run them from the repo root or from `notebooks/`.
 

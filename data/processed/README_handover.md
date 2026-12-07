@@ -1,6 +1,6 @@
 # Handover: Korpus PubMed Bersih
 
-Berkas ini menjelaskan korpus yang dihasilkan notebook `notebooks/pubmed_screening_assistant.ipynb` (Cell 1 sampai 7). Cakupan pekerjaan berhenti di data bersih: pengambilan, penyaringan, cleaning, dan preprocessing biomedis. Feature extraction, clustering, topic modeling, similarity search, dan summarization dikerjakan terpisah.
+Berkas ini menjelaskan korpus yang dihasilkan notebook `notebooks/data_raw.ipynb` (Cell 1 sampai 7). Cakupan pekerjaan berhenti di data bersih: pengambilan, penyaringan, cleaning, dan preprocessing biomedis. Feature extraction, clustering, topic modeling, similarity search, dan summarization dikerjakan terpisah.
 
 Dibuat: 2026-11-20. Sumber: NCBI E-utilities (esearch + efetch), bukan scraping HTML.
 
